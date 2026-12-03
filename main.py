@@ -44,15 +44,23 @@ RECIPE = (
 MAX_CHARS = 1000
 
 
-def validate(text):
-    """The gate: 1 to 1000 UTF-8 chars, not only whitespace."""
+def validate_length(text):
+    """Length half of the gate: a string of 1 to 1000 UTF-8 chars."""
     if not isinstance(text, str):
         return False
-    if not text.strip():
+    return 1 <= len(text) <= MAX_CHARS
+
+
+def validate_format(text):
+    """Format half of the gate: not empty, not only whitespace."""
+    if not isinstance(text, str):
         return False
-    if len(text) < 1 or len(text) > MAX_CHARS:
-        return False
-    return True
+    return bool(text.strip())
+
+
+def validate(text):
+    """The gate: 1 to 1000 UTF-8 chars, not only whitespace."""
+    return validate_length(text) and validate_format(text)
 
 
 def main():
